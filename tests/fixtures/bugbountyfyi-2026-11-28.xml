@@ -1,0 +1,810 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+    <title>bugbounty.fyi changes</title>
+    <link>https://bugbounty.fyi/changes</link>
+    <atom:link href="https://bugbounty.fyi/changes.rss" rel="self" type="application/rss+xml"/>
+    <description>Confirmed changes to public bug bounty programs.</description>
+    <language>en</language>
+        <item>
+        <title>Plasma One: New public program.</title>
+        <link>https://bugbounty.fyi/programs/plasma-one</link>
+        <guid isPermaLink="false">bbfyi-event-110888</guid>
+        <pubDate>Fri, 27 Nov 2026 17:15:17 +0000</pubDate>
+        <category>program_launched</category>
+        <description>Cantina: New public program.</description>
+    </item>
+        <item>
+        <title>Alasco GmbH - Bug Bounty Program: No longer listed as a public program.</title>
+        <link>https://bugbounty.fyi/programs/alasco-gmbh-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-110868</guid>
+        <pubDate>Fri, 27 Nov 2026 16:53:29 +0000</pubDate>
+        <category>program_closed</category>
+        <description>YesWeHack: No longer listed as a public program.</description>
+    </item>
+        <item>
+        <title>Ninja Kiwi Games Bug Bounty program: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/ninja-kiwi-games-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-110867</guid>
+        <pubDate>Fri, 27 Nov 2026 15:47:40 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Aurora: Added to scope: https://github.com/near/nearcore</title>
+        <link>https://bugbounty.fyi/programs/aurora</link>
+        <guid isPermaLink="false">bbfyi-event-110862</guid>
+        <pubDate>Fri, 27 Nov 2026 15:38:05 +0000</pubDate>
+        <category>scope_added</category>
+        <description>AuditOne: Added to scope: https://github.com/near/nearcore</description>
+    </item>
+        <item>
+        <title>AuditOne: Added to scope: https://explorer.evm.iota.org/address/0x28e59a982584987708D68754459e0375c9Caf77A?tab=contract</title>
+        <link>https://bugbounty.fyi/programs/auditone</link>
+        <guid isPermaLink="false">bbfyi-event-110856</guid>
+        <pubDate>Fri, 27 Nov 2026 15:38:05 +0000</pubDate>
+        <category>scope_added</category>
+        <description>AuditOne: Added to scope: https://explorer.evm.iota.org/address/0x28e59a982584987708D68754459e0375c9Caf77A?tab=contract</description>
+    </item>
+        <item>
+        <title>The Plugin People: Removed from scope: https://marketplace.atlassian.com/apps/5043/switch-user-su-for-jira?hosting=datacenter&amp;tab=overview</title>
+        <link>https://bugbounty.fyi/programs/the-plugin-people</link>
+        <guid isPermaLink="false">bbfyi-event-110855</guid>
+        <pubDate>Fri, 27 Nov 2026 14:33:31 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>Bugcrowd: Removed from scope: https://marketplace.atlassian.com/apps/5043/switch-user-su-for-jira?hosting=datacenter&amp;tab=overview</description>
+    </item>
+        <item>
+        <title>Lido Lend: New public program.</title>
+        <link>https://bugbounty.fyi/programs/lido-lend</link>
+        <guid isPermaLink="false">bbfyi-event-110844</guid>
+        <pubDate>Fri, 27 Nov 2026 14:07:40 +0000</pubDate>
+        <category>program_launched</category>
+        <description>Immunefi: New public program.</description>
+    </item>
+        <item>
+        <title>Threshold Network: Critical (contract) max $150,000 to $100,000.</title>
+        <link>https://bugbounty.fyi/programs/threshold-network</link>
+        <guid isPermaLink="false">bbfyi-event-110641</guid>
+        <pubDate>Fri, 27 Nov 2026 11:49:19 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: Critical (contract) max $150,000 to $100,000.</description>
+    </item>
+        <item>
+        <title>Threshold Network: Critical (web) max $3,000 to $2,000.</title>
+        <link>https://bugbounty.fyi/programs/threshold-network</link>
+        <guid isPermaLink="false">bbfyi-event-110644</guid>
+        <pubDate>Fri, 27 Nov 2026 11:49:19 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: Critical (web) max $3,000 to $2,000.</description>
+    </item>
+        <item>
+        <title>Threshold Network: Medium (contract) max $2,000 to $1,000.</title>
+        <link>https://bugbounty.fyi/programs/threshold-network</link>
+        <guid isPermaLink="false">bbfyi-event-110643</guid>
+        <pubDate>Fri, 27 Nov 2026 11:49:19 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: Medium (contract) max $2,000 to $1,000.</description>
+    </item>
+        <item>
+        <title>Threshold Network: High (contract) max $10,000 to $6,500.</title>
+        <link>https://bugbounty.fyi/programs/threshold-network</link>
+        <guid isPermaLink="false">bbfyi-event-110642</guid>
+        <pubDate>Fri, 27 Nov 2026 11:49:19 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: High (contract) max $10,000 to $6,500.</description>
+    </item>
+        <item>
+        <title>UZ Brussel: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/uz-brussel</link>
+        <guid isPermaLink="false">bbfyi-event-110812</guid>
+        <pubDate>Fri, 27 Nov 2026 11:36:55 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Odoo 19.0 Bug Bounty program: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/odoo-19-0-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-110799</guid>
+        <pubDate>Fri, 27 Nov 2026 10:18:12 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Kinepolis Group: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/kinepolis-group</link>
+        <guid isPermaLink="false">bbfyi-event-110797</guid>
+        <pubDate>Fri, 27 Nov 2026 10:18:12 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Toyota Motor Europe: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/toyota-motor-europe</link>
+        <guid isPermaLink="false">bbfyi-event-110798</guid>
+        <pubDate>Fri, 27 Nov 2026 10:18:12 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>90phutzaf.tv: Removed from scope: socolivezae.tv and 3 more</title>
+        <link>https://bugbounty.fyi/programs/90phutzaf-tv</link>
+        <guid isPermaLink="false">bbfyi-event-110783</guid>
+        <pubDate>Fri, 27 Nov 2026 09:07:27 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: socolivezae.tv and 3 more</description>
+    </item>
+        <item>
+        <title>Ninja Kiwi Games Bug Bounty program: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/ninja-kiwi-games-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-110751</guid>
+        <pubDate>Fri, 27 Nov 2026 07:47:49 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Odoo 19.0 Bug Bounty program: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/odoo-19-0-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-110752</guid>
+        <pubDate>Fri, 27 Nov 2026 07:47:49 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Allegro: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/allegro</link>
+        <guid isPermaLink="false">bbfyi-event-110750</guid>
+        <pubDate>Fri, 27 Nov 2026 07:47:49 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Chatlio: Added to scope: chatlio.com and 1 more</title>
+        <link>https://bugbounty.fyi/programs/chatlio</link>
+        <guid isPermaLink="false">bbfyi-event-110689</guid>
+        <pubDate>Fri, 27 Nov 2026 07:27:19 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: chatlio.com and 1 more</description>
+    </item>
+        <item>
+        <title>XBOW USA, INC.: Added to scope: The XBOW platform and 1 more</title>
+        <link>https://bugbounty.fyi/programs/xbow-usa-inc</link>
+        <guid isPermaLink="false">bbfyi-event-110685</guid>
+        <pubDate>Fri, 27 Nov 2026 07:27:19 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: The XBOW platform and 1 more</description>
+    </item>
+        <item>
+        <title>SMA: Safe harbor changed from partial to full.</title>
+        <link>https://bugbounty.fyi/programs/sma</link>
+        <guid isPermaLink="false">bbfyi-event-110684</guid>
+        <pubDate>Fri, 27 Nov 2026 07:27:19 +0000</pubDate>
+        <category>safe_harbor_changed</category>
+        <description>Self-hosted: Safe harbor changed from partial to full.</description>
+    </item>
+        <item>
+        <title>ADAC Bug Bounty Program: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/adac-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-110668</guid>
+        <pubDate>Fri, 27 Nov 2026 05:22:31 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Threshold Network: Removed from scope: https://etherscan.io/address/0x75A6e4A7C8fAa162192FAD6C1F7A6d48992c619A and 9 more</title>
+        <link>https://bugbounty.fyi/programs/threshold-network</link>
+        <guid isPermaLink="false">bbfyi-event-110645</guid>
+        <pubDate>Fri, 27 Nov 2026 04:27:50 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>Immunefi: Removed from scope: https://etherscan.io/address/0x75A6e4A7C8fAa162192FAD6C1F7A6d48992c619A and 9 more</description>
+    </item>
+        <item>
+        <title>Euler-Bounty: Removed from scope: https://app.euler.finance</title>
+        <link>https://bugbounty.fyi/programs/euler-bounty</link>
+        <guid isPermaLink="false">bbfyi-event-110619</guid>
+        <pubDate>Fri, 27 Nov 2026 04:16:17 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>Cantina: Removed from scope: https://app.euler.finance</description>
+    </item>
+        <item>
+        <title>xoilaczch.tv: Removed from scope: savethislife.com and 1 more</title>
+        <link>https://bugbounty.fyi/programs/xoilaczch-tv</link>
+        <guid isPermaLink="false">bbfyi-event-110632</guid>
+        <pubDate>Fri, 27 Nov 2026 04:11:29 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: savethislife.com and 1 more</description>
+    </item>
+        <item>
+        <title>czechav.com: Removed from scope: glaminogirls.com</title>
+        <link>https://bugbounty.fyi/programs/czechav-com</link>
+        <guid isPermaLink="false">bbfyi-event-110628</guid>
+        <pubDate>Fri, 27 Nov 2026 04:11:29 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: glaminogirls.com</description>
+    </item>
+        <item>
+        <title>adoptivefamiliescircle.com: Removed from scope: 90phutzad.tv</title>
+        <link>https://bugbounty.fyi/programs/adoptivefamiliescircle-com</link>
+        <guid isPermaLink="false">bbfyi-event-110612</guid>
+        <pubDate>Fri, 27 Nov 2026 04:05:25 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: 90phutzad.tv</description>
+    </item>
+        <item>
+        <title>Leather: Safe harbor changed from partial to full.</title>
+        <link>https://bugbounty.fyi/programs/leather</link>
+        <guid isPermaLink="false">bbfyi-event-110623</guid>
+        <pubDate>Fri, 27 Nov 2026 03:15:42 +0000</pubDate>
+        <category>safe_harbor_changed</category>
+        <description>Immunefi: Safe harbor changed from partial to full.</description>
+    </item>
+        <item>
+        <title>MercadoLibre: Safe harbor changed from full to partial.</title>
+        <link>https://bugbounty.fyi/programs/mercadolibre</link>
+        <guid isPermaLink="false">bbfyi-event-110617</guid>
+        <pubDate>Fri, 27 Nov 2026 03:03:30 +0000</pubDate>
+        <category>safe_harbor_changed</category>
+        <description>HackerOne: Safe harbor changed from full to partial.</description>
+    </item>
+        <item>
+        <title>BlueRange GmbH: Added to scope: The BlueRange website and related web pages</title>
+        <link>https://bugbounty.fyi/programs/bluerange-io</link>
+        <guid isPermaLink="false">bbfyi-event-110572</guid>
+        <pubDate>Fri, 27 Nov 2026 02:57:28 +0000</pubDate>
+        <category>scope_added</category>
+        <description>security.txt: Added to scope: The BlueRange website and related web pages</description>
+    </item>
+        <item>
+        <title>Holiday Media: Added to scope: holidaymedia.nl</title>
+        <link>https://bugbounty.fyi/programs/leistert-nl</link>
+        <guid isPermaLink="false">bbfyi-event-110582</guid>
+        <pubDate>Fri, 27 Nov 2026 02:57:28 +0000</pubDate>
+        <category>scope_added</category>
+        <description>security.txt: Added to scope: holidaymedia.nl</description>
+    </item>
+        <item>
+        <title>socolivezam.tv: Removed from scope: 90phutzbr.tv and 2 more</title>
+        <link>https://bugbounty.fyi/programs/socolivezam-tv</link>
+        <guid isPermaLink="false">bbfyi-event-110538</guid>
+        <pubDate>Fri, 27 Nov 2026 01:57:17 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: 90phutzbr.tv and 2 more</description>
+    </item>
+        <item>
+        <title>adhoc.inc: Added to scope: https://github.com/ingadhoc and 1 more</title>
+        <link>https://bugbounty.fyi/programs/adhoc-inc</link>
+        <guid isPermaLink="false">bbfyi-event-110543</guid>
+        <pubDate>Fri, 27 Nov 2026 01:47:33 +0000</pubDate>
+        <category>scope_added</category>
+        <description>security.txt: Added to scope: https://github.com/ingadhoc and 1 more</description>
+    </item>
+        <item>
+        <title>lifecell.ua: Removed from scope: lifecell.com.ua</title>
+        <link>https://bugbounty.fyi/programs/lifecell-ua</link>
+        <guid isPermaLink="false">bbfyi-event-110512</guid>
+        <pubDate>Fri, 27 Nov 2026 01:47:33 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: lifecell.com.ua</description>
+    </item>
+        <item>
+        <title>Swiss National Cyber Security Center (NCSC.ch): Removed from scope: admin.ch and 2 more</title>
+        <link>https://bugbounty.fyi/programs/swiss-national-cyber-security-center-ncsc-ch</link>
+        <guid isPermaLink="false">bbfyi-event-109853</guid>
+        <pubDate>Fri, 27 Nov 2026 00:16:10 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>Self-hosted: Removed from scope: admin.ch and 2 more</description>
+    </item>
+        <item>
+        <title>NCSC Netherlands CVD: Added to scope: biosecuritykwetsbaarheidsanalyse.nl and 499 more</title>
+        <link>https://bugbounty.fyi/programs/ncsc-netherlands-cvd</link>
+        <guid isPermaLink="false">bbfyi-event-110000</guid>
+        <pubDate>Fri, 27 Nov 2026 00:16:10 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: biosecuritykwetsbaarheidsanalyse.nl and 499 more</description>
+    </item>
+        <item>
+        <title>keliweb.com: Removed from scope: keliweb.it</title>
+        <link>https://bugbounty.fyi/programs/keliweb-com</link>
+        <guid isPermaLink="false">bbfyi-event-109992</guid>
+        <pubDate>Thu, 26 Nov 2026 23:33:34 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: keliweb.it</description>
+    </item>
+        <item>
+        <title>Bank J.Van Breda &amp; C°: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/bank-j-van-breda-c</link>
+        <guid isPermaLink="false">bbfyi-event-109998</guid>
+        <pubDate>Thu, 26 Nov 2026 23:31:51 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>UZ Brussel: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/uz-brussel</link>
+        <guid isPermaLink="false">bbfyi-event-109991</guid>
+        <pubDate>Thu, 26 Nov 2026 22:22:45 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Kinepolis Group: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/kinepolis-group</link>
+        <guid isPermaLink="false">bbfyi-event-109975</guid>
+        <pubDate>Thu, 26 Nov 2026 21:18:08 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>xoilacvaj.tv: Removed from scope: xoilacxch.tv</title>
+        <link>https://bugbounty.fyi/programs/xoilacvaj-tv</link>
+        <guid isPermaLink="false">bbfyi-event-109969</guid>
+        <pubDate>Thu, 26 Nov 2026 21:16:25 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: xoilacxch.tv</description>
+    </item>
+        <item>
+        <title>bootstraptor.com: Removed from scope: northernlightsccs.com</title>
+        <link>https://bugbounty.fyi/programs/bootstraptor-com</link>
+        <guid isPermaLink="false">bbfyi-event-109863</guid>
+        <pubDate>Thu, 26 Nov 2026 18:52:09 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: northernlightsccs.com</description>
+    </item>
+        <item>
+        <title>Kinepolis Group: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/kinepolis-group</link>
+        <guid isPermaLink="false">bbfyi-event-109872</guid>
+        <pubDate>Thu, 26 Nov 2026 18:47:48 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>laroche-posay.com: Removed from scope: laroche-posay.ru</title>
+        <link>https://bugbounty.fyi/programs/laroche-posay-com</link>
+        <guid isPermaLink="false">bbfyi-event-109843</guid>
+        <pubDate>Thu, 26 Nov 2026 18:37:04 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: laroche-posay.ru</description>
+    </item>
+        <item>
+        <title>xoilaczzq.cc: Removed from scope: boxee.tv and 1 more</title>
+        <link>https://bugbounty.fyi/programs/xoilaczzq-cc</link>
+        <guid isPermaLink="false">bbfyi-event-109804</guid>
+        <pubDate>Thu, 26 Nov 2026 16:23:26 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: boxee.tv and 1 more</description>
+    </item>
+        <item>
+        <title>DataCamp: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/datacamp</link>
+        <guid isPermaLink="false">bbfyi-event-109816</guid>
+        <pubDate>Thu, 26 Nov 2026 16:14:57 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Mondelēz International: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/mondelez-international</link>
+        <guid isPermaLink="false">bbfyi-event-109815</guid>
+        <pubDate>Thu, 26 Nov 2026 16:10:14 +0000</pubDate>
+        <category>program_paused</category>
+        <description>HackerOne: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>blognation.com: Removed from scope: xoilaczck.tv and 1 more</title>
+        <link>https://bugbounty.fyi/programs/blognation-com</link>
+        <guid isPermaLink="false">bbfyi-event-109730</guid>
+        <pubDate>Thu, 26 Nov 2026 13:39:22 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: xoilaczck.tv and 1 more</description>
+    </item>
+        <item>
+        <title>Flowwow: No longer listed as a public program.</title>
+        <link>https://bugbounty.fyi/programs/flowwow</link>
+        <guid isPermaLink="false">bbfyi-event-109679</guid>
+        <pubDate>Thu, 26 Nov 2026 12:45:19 +0000</pubDate>
+        <category>program_closed</category>
+        <description>Standoff 365: No longer listed as a public program.</description>
+    </item>
+        <item>
+        <title>FDJ United (Online Betting and Gaming) - Bug Bounty program: No longer listed as a public program.</title>
+        <link>https://bugbounty.fyi/programs/fdj-united-online-betting-and-gaming-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-109674</guid>
+        <pubDate>Thu, 26 Nov 2026 12:37:08 +0000</pubDate>
+        <category>program_closed</category>
+        <description>YesWeHack: No longer listed as a public program.</description>
+    </item>
+        <item>
+        <title>Coolblue: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/coolblue</link>
+        <guid isPermaLink="false">bbfyi-event-109760</guid>
+        <pubDate>Thu, 26 Nov 2026 12:35:26 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>90phutzab.tv: Removed from scope: musiceducationsummit.org</title>
+        <link>https://bugbounty.fyi/programs/90phutzab-tv</link>
+        <guid isPermaLink="false">bbfyi-event-109666</guid>
+        <pubDate>Thu, 26 Nov 2026 12:29:31 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: musiceducationsummit.org</description>
+    </item>
+        <item>
+        <title>Optimism: Removed from scope: https://etherscan.io/address/0x18DAc71c228D1C32c99489B7323d441E1175e443 and 7 more</title>
+        <link>https://bugbounty.fyi/programs/optimism</link>
+        <guid isPermaLink="false">bbfyi-event-109685</guid>
+        <pubDate>Thu, 26 Nov 2026 11:47:29 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>Immunefi: Removed from scope: https://etherscan.io/address/0x18DAc71c228D1C32c99489B7323d441E1175e443 and 7 more</description>
+    </item>
+        <item>
+        <title>Optimism: Added to scope: https://etherscan.io/address/0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162 and 33 more</title>
+        <link>https://bugbounty.fyi/programs/optimism</link>
+        <guid isPermaLink="false">bbfyi-event-109681</guid>
+        <pubDate>Thu, 26 Nov 2026 11:47:29 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Immunefi: Added to scope: https://etherscan.io/address/0x1B6DBF05EaF22d4E70dC993e8a19dd9F3dcb3162 and 33 more</description>
+    </item>
+        <item>
+        <title>DataCamp: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/datacamp</link>
+        <guid isPermaLink="false">bbfyi-event-109675</guid>
+        <pubDate>Thu, 26 Nov 2026 11:26:48 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Deriv.com: Critical max $5,000 to $7,500.</title>
+        <link>https://bugbounty.fyi/programs/deriv-com</link>
+        <guid isPermaLink="false">bbfyi-event-109672</guid>
+        <pubDate>Thu, 26 Nov 2026 11:15:10 +0000</pubDate>
+        <category>reward_raised</category>
+        <description>HackerOne: Critical max $5,000 to $7,500.</description>
+    </item>
+        <item>
+        <title>Deriv.com: High max $2,500 to $3,000.</title>
+        <link>https://bugbounty.fyi/programs/deriv-com</link>
+        <guid isPermaLink="false">bbfyi-event-109673</guid>
+        <pubDate>Thu, 26 Nov 2026 11:15:10 +0000</pubDate>
+        <category>reward_raised</category>
+        <description>HackerOne: High max $2,500 to $3,000.</description>
+    </item>
+        <item>
+        <title>Wireless Logic: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/wireless-logic</link>
+        <guid isPermaLink="false">bbfyi-event-109642</guid>
+        <pubDate>Thu, 26 Nov 2026 10:13:09 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Bank J.Van Breda &amp; C°: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/bank-j-van-breda-c</link>
+        <guid isPermaLink="false">bbfyi-event-109643</guid>
+        <pubDate>Thu, 26 Nov 2026 10:13:09 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Ninja Kiwi Games Bug Bounty program: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/ninja-kiwi-games-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-109641</guid>
+        <pubDate>Thu, 26 Nov 2026 10:13:09 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Home Fraud Defense, LLC: Added to scope: The HFD APIs we expose for first-party use and 2 more</title>
+        <link>https://bugbounty.fyi/programs/home-fraud-defense-llc</link>
+        <guid isPermaLink="false">bbfyi-event-109624</guid>
+        <pubDate>Thu, 26 Nov 2026 10:11:40 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: The HFD APIs we expose for first-party use and 2 more</description>
+    </item>
+        <item>
+        <title>Honda: Added to scope: honda.co.uk</title>
+        <link>https://bugbounty.fyi/programs/honda</link>
+        <guid isPermaLink="false">bbfyi-event-109628</guid>
+        <pubDate>Thu, 26 Nov 2026 10:11:40 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: honda.co.uk</description>
+    </item>
+        <item>
+        <title>Zorginstituut: Added to scope: deze website</title>
+        <link>https://bugbounty.fyi/programs/zorginstituut</link>
+        <guid isPermaLink="false">bbfyi-event-109623</guid>
+        <pubDate>Thu, 26 Nov 2026 10:11:40 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: deze website</description>
+    </item>
+        <item>
+        <title>SMA: Safe harbor changed from full to partial.</title>
+        <link>https://bugbounty.fyi/programs/sma</link>
+        <guid isPermaLink="false">bbfyi-event-109620</guid>
+        <pubDate>Thu, 26 Nov 2026 10:11:40 +0000</pubDate>
+        <category>safe_harbor_changed</category>
+        <description>Self-hosted: Safe harbor changed from full to partial.</description>
+    </item>
+        <item>
+        <title>Sorare: High max $3,000 to $2,000.</title>
+        <link>https://bugbounty.fyi/programs/sorare</link>
+        <guid isPermaLink="false">bbfyi-event-109598</guid>
+        <pubDate>Thu, 26 Nov 2026 10:02:37 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>HackerOne: High max $3,000 to $2,000.</description>
+    </item>
+        <item>
+        <title>Sorare: Critical max $10,000 to $5,000.</title>
+        <link>https://bugbounty.fyi/programs/sorare</link>
+        <guid isPermaLink="false">bbfyi-event-109597</guid>
+        <pubDate>Thu, 26 Nov 2026 10:02:37 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>HackerOne: Critical max $10,000 to $5,000.</description>
+    </item>
+        <item>
+        <title>ShapeShift: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/shapeshift</link>
+        <guid isPermaLink="false">bbfyi-event-109581</guid>
+        <pubDate>Thu, 26 Nov 2026 08:27:30 +0000</pubDate>
+        <category>program_paused</category>
+        <description>HackenProof: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Telenor Sweden Public Bug Bounty Program: Removed from scope: *.api-app.telenor.se and 3 more</title>
+        <link>https://bugbounty.fyi/programs/telenor-sweden-public-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-109579</guid>
+        <pubDate>Thu, 26 Nov 2026 07:58:31 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>YesWeHack: Removed from scope: *.api-app.telenor.se and 3 more</description>
+    </item>
+        <item>
+        <title>jochen-schweizer.de: Removed from scope: mydays.de</title>
+        <link>https://bugbounty.fyi/programs/jochen-schweizer-de</link>
+        <guid isPermaLink="false">bbfyi-event-109555</guid>
+        <pubDate>Thu, 26 Nov 2026 06:24:48 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: mydays.de</description>
+    </item>
+        <item>
+        <title>ABCP Platform: Added to scope: golsta.lt and 1 more</title>
+        <link>https://bugbounty.fyi/programs/stparts-ru</link>
+        <guid isPermaLink="false">bbfyi-event-109499</guid>
+        <pubDate>Thu, 26 Nov 2026 04:26:59 +0000</pubDate>
+        <category>scope_added</category>
+        <description>security.txt: Added to scope: golsta.lt and 1 more</description>
+    </item>
+        <item>
+        <title>Hawe Hydraulik SE: Added to scope: hawe.de</title>
+        <link>https://bugbounty.fyi/programs/hawe-hydraulik-se</link>
+        <guid isPermaLink="false">bbfyi-event-109286</guid>
+        <pubDate>Thu, 26 Nov 2026 03:26:04 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: hawe.de</description>
+    </item>
+        <item>
+        <title>Terret: Added to scope: boostup.ai and 1 more</title>
+        <link>https://bugbounty.fyi/programs/terret</link>
+        <guid isPermaLink="false">bbfyi-event-109014</guid>
+        <pubDate>Thu, 26 Nov 2026 03:26:04 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: boostup.ai and 1 more</description>
+    </item>
+        <item>
+        <title>wikizero.com: Removed from scope: thetruthwins.com</title>
+        <link>https://bugbounty.fyi/programs/wikizero-com</link>
+        <guid isPermaLink="false">bbfyi-event-108512</guid>
+        <pubDate>Thu, 26 Nov 2026 01:59:03 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: thetruthwins.com</description>
+    </item>
+        <item>
+        <title>plekresultaat.nl: Added to scope: arshitclub.com</title>
+        <link>https://bugbounty.fyi/programs/plekresultaat-nl</link>
+        <guid isPermaLink="false">bbfyi-event-108872</guid>
+        <pubDate>Thu, 26 Nov 2026 01:59:03 +0000</pubDate>
+        <category>scope_added</category>
+        <description>security.txt: Added to scope: arshitclub.com</description>
+    </item>
+        <item>
+        <title>Brave Software: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/brave-software</link>
+        <guid isPermaLink="false">bbfyi-event-108588</guid>
+        <pubDate>Thu, 26 Nov 2026 00:51:44 +0000</pubDate>
+        <category>program_paused</category>
+        <description>HackerOne: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Newegg: Top reward $3,500 to $2,500.</title>
+        <link>https://bugbounty.fyi/programs/newegg</link>
+        <guid isPermaLink="false">bbfyi-event-109294</guid>
+        <pubDate>Thu, 26 Nov 2026 00:43:29 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>HackerOne: Top reward $3,500 to $2,500.</description>
+    </item>
+        <item>
+        <title>Allegro: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/allegro</link>
+        <guid isPermaLink="false">bbfyi-event-108494</guid>
+        <pubDate>Wed, 25 Nov 2026 23:55:55 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>ADAC Bug Bounty Program: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/adac-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-108495</guid>
+        <pubDate>Wed, 25 Nov 2026 23:55:55 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Unico IDtech: Safe harbor changed from partial to full.</title>
+        <link>https://bugbounty.fyi/programs/unico-idtech</link>
+        <guid isPermaLink="false">bbfyi-event-108493</guid>
+        <pubDate>Wed, 25 Nov 2026 23:51:38 +0000</pubDate>
+        <category>safe_harbor_changed</category>
+        <description>HackerOne: Safe harbor changed from partial to full.</description>
+    </item>
+        <item>
+        <title>Beanstalk: No longer listed as a public program.</title>
+        <link>https://bugbounty.fyi/programs/beanstalk</link>
+        <guid isPermaLink="false">bbfyi-event-108432</guid>
+        <pubDate>Wed, 25 Nov 2026 22:59:46 +0000</pubDate>
+        <category>program_closed</category>
+        <description>Immunefi: No longer listed as a public program.</description>
+    </item>
+        <item>
+        <title>Fifth Third Bank VDP: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/fifth-third-bank-vdp</link>
+        <guid isPermaLink="false">bbfyi-event-108387</guid>
+        <pubDate>Wed, 25 Nov 2026 20:46:10 +0000</pubDate>
+        <category>program_paused</category>
+        <description>HackerOne: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>John Deere: Added to scope: verifyidentity.deere.com</title>
+        <link>https://bugbounty.fyi/programs/john-deere</link>
+        <guid isPermaLink="false">bbfyi-event-108388</guid>
+        <pubDate>Wed, 25 Nov 2026 20:46:10 +0000</pubDate>
+        <category>scope_added</category>
+        <description>HackerOne: Added to scope: verifyidentity.deere.com</description>
+    </item>
+        <item>
+        <title>Dovendi: Removed from scope: netseo.nl and 1 more</title>
+        <link>https://bugbounty.fyi/programs/dovendi-com</link>
+        <guid isPermaLink="false">bbfyi-event-108004</guid>
+        <pubDate>Wed, 25 Nov 2026 20:44:46 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: netseo.nl and 1 more</description>
+    </item>
+        <item>
+        <title>Palo Alto Networks: Added to scope: prismacloud.io</title>
+        <link>https://bugbounty.fyi/programs/palo-alto-networks</link>
+        <guid isPermaLink="false">bbfyi-event-108349</guid>
+        <pubDate>Wed, 25 Nov 2026 20:18:08 +0000</pubDate>
+        <category>scope_added</category>
+        <description>Self-hosted: Added to scope: prismacloud.io</description>
+    </item>
+        <item>
+        <title>Beanstalk: Critical tier added, up to $1,100,000.</title>
+        <link>https://bugbounty.fyi/programs/beanstalk</link>
+        <guid isPermaLink="false">bbfyi-event-108125</guid>
+        <pubDate>Wed, 25 Nov 2026 19:46:36 +0000</pubDate>
+        <category>reward_tier_added</category>
+        <description>Immunefi: Critical tier added, up to $1,100,000.</description>
+    </item>
+        <item>
+        <title>Bitwarden: Added to scope: https://passkeyindex.io/ and 1 more</title>
+        <link>https://bugbounty.fyi/programs/bitwarden</link>
+        <guid isPermaLink="false">bbfyi-event-108130</guid>
+        <pubDate>Wed, 25 Nov 2026 19:46:04 +0000</pubDate>
+        <category>scope_added</category>
+        <description>HackerOne: Added to scope: https://passkeyindex.io/ and 1 more</description>
+    </item>
+        <item>
+        <title>Kahoot Bug Bounty Program: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/kahoot-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-108124</guid>
+        <pubDate>Wed, 25 Nov 2026 19:38:13 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Wireless Logic: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/wireless-logic</link>
+        <guid isPermaLink="false">bbfyi-event-108123</guid>
+        <pubDate>Wed, 25 Nov 2026 19:38:13 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>czechcasting.com: Removed from scope: selfiefetish.com</title>
+        <link>https://bugbounty.fyi/programs/czechcasting-com</link>
+        <guid isPermaLink="false">bbfyi-event-108100</guid>
+        <pubDate>Wed, 25 Nov 2026 19:33:07 +0000</pubDate>
+        <category>scope_removed</category>
+        <description>security.txt: Removed from scope: selfiefetish.com</description>
+    </item>
+        <item>
+        <title>MercadoLibre: Critical max $15,000 to $10,000.</title>
+        <link>https://bugbounty.fyi/programs/mercadolibre</link>
+        <guid isPermaLink="false">bbfyi-event-108098</guid>
+        <pubDate>Wed, 25 Nov 2026 19:28:31 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>HackerOne: Critical max $15,000 to $10,000.</description>
+    </item>
+        <item>
+        <title>MercadoLibre: High max $10,000 to $8,900.</title>
+        <link>https://bugbounty.fyi/programs/mercadolibre</link>
+        <guid isPermaLink="false">bbfyi-event-108099</guid>
+        <pubDate>Wed, 25 Nov 2026 19:28:31 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>HackerOne: High max $10,000 to $8,900.</description>
+    </item>
+        <item>
+        <title>Hyperlane: Medium (web) minimum $2,000 to $1,250.</title>
+        <link>https://bugbounty.fyi/programs/hyperlane</link>
+        <guid isPermaLink="false">bbfyi-event-108062</guid>
+        <pubDate>Wed, 25 Nov 2026 17:24:26 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: Medium (web) minimum $2,000 to $1,250.</description>
+    </item>
+        <item>
+        <title>Hyperlane: Critical (web) minimum $20,000 to $10,000.</title>
+        <link>https://bugbounty.fyi/programs/hyperlane</link>
+        <guid isPermaLink="false">bbfyi-event-108060</guid>
+        <pubDate>Wed, 25 Nov 2026 17:24:26 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: Critical (web) minimum $20,000 to $10,000.</description>
+    </item>
+        <item>
+        <title>Hyperlane: High (web) minimum $10,000 to $3,000.</title>
+        <link>https://bugbounty.fyi/programs/hyperlane</link>
+        <guid isPermaLink="false">bbfyi-event-108061</guid>
+        <pubDate>Wed, 25 Nov 2026 17:24:26 +0000</pubDate>
+        <category>reward_cut</category>
+        <description>Immunefi: High (web) minimum $10,000 to $3,000.</description>
+    </item>
+        <item>
+        <title>ADAC Bug Bounty Program: Paused. Not accepting reports right now.</title>
+        <link>https://bugbounty.fyi/programs/adac-bug-bounty-program</link>
+        <guid isPermaLink="false">bbfyi-event-108077</guid>
+        <pubDate>Wed, 25 Nov 2026 17:15:56 +0000</pubDate>
+        <category>program_paused</category>
+        <description>Intigriti: Paused. Not accepting reports right now.</description>
+    </item>
+        <item>
+        <title>Osero SDK and Swap API: New public program.</title>
+        <link>https://bugbounty.fyi/programs/osero-sdk-and-swap-api</link>
+        <guid isPermaLink="false">bbfyi-event-108063</guid>
+        <pubDate>Wed, 25 Nov 2026 16:42:47 +0000</pubDate>
+        <category>program_launched</category>
+        <description>Sherlock: New public program.</description>
+    </item>
+        <item>
+        <title>Hyperlane: Medium (contract) max $2,500 to $5,000.</title>
+        <link>https://bugbounty.fyi/programs/hyperlane</link>
+        <guid isPermaLink="false">bbfyi-event-108059</guid>
+        <pubDate>Wed, 25 Nov 2026 16:12:46 +0000</pubDate>
+        <category>reward_raised</category>
+        <description>Immunefi: Medium (contract) max $2,500 to $5,000.</description>
+    </item>
+        <item>
+        <title>OneSpan Transaction Cloud Platform: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/onespan-transaction-cloud-platform</link>
+        <guid isPermaLink="false">bbfyi-event-108058</guid>
+        <pubDate>Wed, 25 Nov 2026 15:59:17 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+        <item>
+        <title>Posti Bug Bounty: Open for reports again.</title>
+        <link>https://bugbounty.fyi/programs/posti-bug-bounty</link>
+        <guid isPermaLink="false">bbfyi-event-108056</guid>
+        <pubDate>Wed, 25 Nov 2026 14:53:08 +0000</pubDate>
+        <category>program_reactivated</category>
+        <description>Intigriti: Open for reports again.</description>
+    </item>
+    </channel>
+</rss>

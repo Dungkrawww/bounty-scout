@@ -1,0 +1,11 @@
+# Bounty Scout — Agentware submission metadata.
+[agent]
+name = "bounty-scout"
+track = "research-study"
+runtime = "node"
+version = "0.1.0"
+
+[run]
+command = "npm run sweep"
+mock_command = "npm run sweep:mock"
+setup = "npm install"

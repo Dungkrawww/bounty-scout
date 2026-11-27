@@ -1,0 +1,85 @@
+# Bounty Scout — niche profile
+# Read by the agent every sweep. Judges may edit this to test whether the
+# agent really follows the profile (e.g. change the niche -> scores change).
+version: 1
+owner: Ahmad Naufal
+
+niche:
+  name: "Web business logic — IDOR / auth / access control"
+  window: "2026-11-23 to 2027-02-21 (90-day niche commitment)"
+  description: >
+    Cari program bounty web di mana kerentanan logika bisnis
+    (IDOR, broken access control, auth bypass) plausibly ada dan dibayar.
+    Bukan smart-contract audit, bukan bug umum scanner.
+  keywords_positive:
+    - web application
+    - API
+    - IDOR
+    - broken access control
+    - authentication bypass
+    - authorization
+    - business logic
+    - account takeover
+    - privilege escalation
+  keywords_negative:
+    - smart contract
+    - solidity
+    - audit competition
+    - reentrancy
+    - "critical-only"
+
+platforms_preferred:
+  - bugcrowd
+  - hackerone
+  - intigriti
+  - superteam
+  - taskbounty
+  - codehawks
+  - immunefi
+  - bugbounty.fyi
+
+# Hard filters deterministik (sebelum LLM; lihat src/scorer.js).
+# Program yang kena satu saja filter ini TIDAK PERNAH dinilai/diberi alert.
+hard_filters:
+  skip_if_any:
+    - requires_thread_posting      # aturan tetap user 23 Nov: skip semua campaign thread
+    - no_monetary_reward           # VDP tanpa hadiah uang (latihan saja)
+    - requires_purchase_or_wallet_funding
+    - requires_desktop_only_tool   # mis. Roblox Studio
+    - requires_human_only_action   # butuh gameplay sendiri, meetup, dsb.
+    - smart_contract_critical_only # audit kontrak, tanpa scope web
+    - deadline_passed
+    - already_seen_and_alerted
+
+# Ambang hadiah (USD; token dikonversi pakai harga saat sweep, bila diketahui;
+# bila tidak diketahui, pakai nominal token apa adanya dan beri label UNPRICED).
+rewards:
+  min_reward_alert_usd: 100    # <100 tidak pernah alert instan
+  min_reward_digest_usd: 50    # 50-99 boleh masuk digest harian
+  # Program tanpa angka hadiah yang jelas -> label UNPRICED, skor maks 7 (digest saja).
+
+# Bobot penilaian (LLM adalah sinyal utama; aturan deterministik menyesuaikan).
+scoring:
+  llm_weight: 1.0              # skor LLM 0-10 adalah skor dasar
+  keyword_bonus: 1             # +1 bila teks program cocok >=2 keywords_positive (maks 10)
+  web_scope_bonus: 1           # +1 bila scope eksplisit menyebut web app / API (maks 10)
+  smart_contract_penalty: 2    # -2 bila program dominan smart contract tapi ada scope web kecil
+  max_score: 10
+  min_score: 0
+
+thresholds:
+  instant_alert: 8             # >=8 -> alert instan (Telegram) + digest
+  daily_digest: 5              # 5-7 -> digest harian saja
+  silent_archive: 5            # <5 -> arsip diam-diam, tanpa alert/digest
+  confidence_gate: 0.6         # confidence LLM <0.6 -> NEEDS_REVIEW, TIDAK alert
+
+alerts:
+  max_instant_alerts_per_sweep: 5   # lebih dari itu -> hanya 5 teratas, sisanya digest
+  digest_time_wib: "08:00"          # digest harian ditulis tiap sweep pagi; file digest/<YYYY-MM-DD>.md
+  telegram_enabled: false           # default OFF; nyala hanya bila TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID terisi
+
+budgets:
+  max_llm_calls_per_sweep: 10
+  max_sweep_minutes: 10
+  max_sources_failed_before_abort: 3   # >=3 sumber gagal -> sweep berhenti (bukan menebak)
+  daily_token_cap_fraction: 0.8        # berhenti bila pemakaian kumulatif >=80% limit harian Groq

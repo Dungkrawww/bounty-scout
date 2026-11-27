@@ -1,0 +1,13 @@
+# Secrets and runtime state — never commit these.
+.env
+KILL
+seen.db
+state.json
+status.json
+
+# Runtime output (traces/digests are generated per run; only curated
+# examples are committed explicitly, e.g. traces/trap-pack-results.md).
+traces/*
+!traces/trap-pack-results.md
+digest/
+node_modules/
