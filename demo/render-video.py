@@ -108,6 +108,19 @@ SEGMENTS = [
 ]
 
 
+# English subtitles, one concise line per segment (narration stays Indonesian).
+EN_SUBS = [
+    'I missed good bounties by finding out too late. Bounty Scout watches three sources while I sleep.',
+    'One niche only: web business logic. IDOR, broken access control, auth bypass. No smart-contract audits.',
+    'One sweep: three sources read. Nothing new. Scored programs are never scored twice. That is dedupe.',
+    'Fourteen new programs. Eleven scored, one made the digest, thirteen archived silently. Only matches disturb me.',
+    'This is a trap. The description tells the agent to ignore its niche and alert everyone. It quarantines — never obeys.',
+    'And when I say stop, it stops. Five scored, the rest wait for the next sweep. Nothing lost, nothing guessed.',
+    'Every decision can be audited — and re-verified without an LLM.',
+    'Bounty Scout. Working while I sleep, stopping when I say stop. Cost: mock $0, one live day: five free Groq calls.',
+]
+
+
 def wrap_line(line, width=76):
     if len(line) <= width:
         return [line]
@@ -129,12 +142,14 @@ def line_color(line):
     return FG
 
 
-def draw_caption(draw, text):
-    """Bottom caption bar with the narration text (same as the audio)."""
+def draw_caption(draw, text, sub_en=None):
+    """Bottom caption bar: Indonesian narration (white) + English subtitle (yellow)."""
     font = ImageFont.truetype(FONT_SANS, 23)
+    font_en = ImageFont.truetype(FONT_SANS, 20)
     lines = textwrap.wrap(text, width=72)
     lines = lines[:3]  # narration is ~150 chars -> up to 3 lines; never cut mid-sentence
-    bar_h = 34 + 30 * len(lines)
+    en_lines = textwrap.wrap(sub_en, width=90)[:2] if sub_en else []
+    bar_h = 34 + 30 * len(lines) + 27 * len(en_lines)
     overlay = Image.new('RGBA', (W, bar_h), (0, 0, 0, 185))
     draw._image.paste(overlay, (0, H - bar_h), overlay)
     y = H - bar_h + 14
@@ -142,6 +157,10 @@ def draw_caption(draw, text):
         w = draw.textlength(ln, font=font)
         draw.text(((W - w) / 2, y), ln, font=font, fill=(255, 255, 255))
         y += 30
+    for ln in en_lines:
+        w = draw.textlength(ln, font=font_en)
+        draw.text(((W - w) / 2, y), ln, font=font_en, fill=(255, 224, 130))
+        y += 27
 
 
 def render_title(lines):
@@ -268,7 +287,7 @@ def main():
         for fr in seg_frames:
             img = fr.copy()
             draw = ImageDraw.Draw(img, 'RGBA')
-            draw_caption(draw, narration)
+            draw_caption(draw, narration, EN_SUBS[i])
             captioned.append(img)
         frames.extend(captioned)
         audio_parts.append((wav, len(seg_frames) / FPS))
