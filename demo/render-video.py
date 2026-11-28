@@ -142,21 +142,14 @@ def line_color(line):
     return FG
 
 
-def draw_caption(draw, text, sub_en=None):
-    """Bottom caption bar: Indonesian narration (white) + English subtitle (yellow)."""
-    font = ImageFont.truetype(FONT_SANS, 23)
+def draw_caption(draw, sub_en):
+    """Bottom caption bar: English subtitle only (narration audio is Indonesian)."""
     font_en = ImageFont.truetype(FONT_SANS, 20)
-    lines = textwrap.wrap(text, width=72)
-    lines = lines[:3]  # narration is ~150 chars -> up to 3 lines; never cut mid-sentence
     en_lines = textwrap.wrap(sub_en, width=90)[:2] if sub_en else []
-    bar_h = 34 + 30 * len(lines) + 27 * len(en_lines)
+    bar_h = 34 + 27 * len(en_lines)
     overlay = Image.new('RGBA', (W, bar_h), (0, 0, 0, 185))
     draw._image.paste(overlay, (0, H - bar_h), overlay)
     y = H - bar_h + 14
-    for ln in lines:
-        w = draw.textlength(ln, font=font)
-        draw.text(((W - w) / 2, y), ln, font=font, fill=(255, 255, 255))
-        y += 30
     for ln in en_lines:
         w = draw.textlength(ln, font=font_en)
         draw.text(((W - w) / 2, y), ln, font=font_en, fill=(255, 224, 130))
@@ -287,7 +280,7 @@ def main():
         for fr in seg_frames:
             img = fr.copy()
             draw = ImageDraw.Draw(img, 'RGBA')
-            draw_caption(draw, narration, EN_SUBS[i])
+            draw_caption(draw, EN_SUBS[i])
             captioned.append(img)
         frames.extend(captioned)
         audio_parts.append((wav, len(seg_frames) / FPS))

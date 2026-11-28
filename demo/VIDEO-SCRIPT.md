@@ -1,8 +1,9 @@
 # Demo Video — Bounty Scout (Agentware 2026)
 
 File: `demo/bounty-scout-demo.mp4` — 1280×720, 80 detik, narasi Bahasa
-Indonesia (Supertonic-3, voice F1) + **subtitle Inggris** (1 baris/segmen,
-kuning, di bawah caption Indonesia — lihat `EN_SUBS` di `render-video.py`).
+Indonesia (Supertonic-3, voice F1) + **subtitle Inggris saja** (1 baris/segmen,
+kuning — caption Indonesia dihapus 29 Nov 01:41 WIB atas permintaan user,
+karena narasi audio sudah Bahasa Indonesia; lihat `EN_SUBS` di `render-video.py`).
 Render: `python3 demo/render-video.py`
 (terminal dirender dari output asli, bukan rekaman layar — VM headless).
 
