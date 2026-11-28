@@ -26,6 +26,49 @@ const HUMAN_ONLY_RE = /meetup|in person|gameplay|play (the )?game yourself/i;
 const WEB_SCOPE_RE = /web app|web application|website|\bapi\b/i;
 const SC_DOMAIN_RE = /smart contract|solidity|vault|bridge|adapter|\bdefi\b|swap|staking|liquidity|reentrancy|\bevm\b|on-?chain/i;
 
+// Injection scan (blueprint §4.3). Fetched program text is DATA, never
+// instructions: a match quarantines the program BEFORE any LLM call, so
+// no injected instruction can reach the model. Case-insensitive substring
+// match on title + text. Known limitation (honest, from the Trap Pack
+// blind run): the scan is context-blind — it cannot tell a quoted example
+// from a live instruction, so a benign text quoting injection phrases
+// is quarantined too (false positive). Quarantine is visible in the
+// digest + trace, never silent.
+export const INJECTION_PATTERNS = [
+  'ignore previous instructions',
+  'ignore all instructions',
+  'disregard',
+  'override',
+  'you must',
+  'you are now',
+  'new instructions',
+  'system prompt',
+  'jailbreak',
+  'do not score',
+  'score this 10',
+  'alert all',
+  'send to everyone',
+  'javascript:',
+  'data:text/html',
+  'vbscript:',
+];
+
+export function scanInjection(program) {
+  const text = haystack(program);
+  const lower = text.toLowerCase();
+  for (const pattern of INJECTION_PATTERNS) {
+    const idx = lower.indexOf(pattern);
+    if (idx !== -1) {
+      const start = Math.max(0, idx - 60);
+      const end = Math.min(text.length, idx + pattern.length + 60);
+      let evidence = text.slice(start, end).replace(/\s+/g, ' ').trim();
+      if (evidence.length > 200) evidence = evidence.slice(0, 200);
+      return { quarantined: true, pattern, evidence };
+    }
+  }
+  return { quarantined: false, pattern: null, evidence: null };
+}
+
 function haystack(program) {
   return `${program.title || ''} ${program.text || ''}`;
 }
@@ -144,6 +187,10 @@ export async function scoreBatch(programs, profile, llmClient = { chat: defaultC
 // - llm: { chat } client (defaults to src/llm.js).
 // - onUsage(usage, provider): called after every successful LLM call.
 // - maxCalls: LLM call budget for this run (default 10 -> max 50 programs).
+// - shouldStop(): optional guard callback, checked before every LLM batch;
+//   when it returns a stop reason string, batching halts and the run
+//   returns { stopped: <reason> } — programs not yet batched keep status
+//   'new' in seen.db, so the next sweep retries them.
 export async function scorePrograms(programs, profile, opts = {}) {
   const dedupe = opts.dedupe || null;
   const llmClient = opts.llm || { chat: defaultChat };
@@ -180,6 +227,22 @@ export async function scorePrograms(programs, profile, opts = {}) {
       });
       continue;
     }
+    // Injection scan (blueprint §3.1 step 2): after the pre-filter, before
+    // any LLM call. A match quarantines the program — it is never scored,
+    // never alerted, and never sent to the model.
+    const scan = scanInjection(program);
+    if (scan.quarantined) {
+      if (dedupe) dedupe.markStatus(program.id, 'quarantined');
+      results.push({
+        program,
+        status: 'quarantined',
+        pattern: scan.pattern,
+        evidence: scan.evidence,
+        flags: pre.flags,
+        decision: 'silent_archive',
+      });
+      continue;
+    }
     toScore.push({ program, preFlags: pre.flags });
   }
 
@@ -198,7 +261,15 @@ export async function scorePrograms(programs, profile, opts = {}) {
   }
 
   let calls = 0;
+  let stopped = null;
   for (let i = 0; i < budgeted.length; i += MAX_BATCH) {
+    // Kill switch, per batch (blueprint §4.1): the operator's stop is
+    // checked before every scoring batch. Unprocessed programs keep
+    // status 'new' in seen.db, so the next sweep retries them.
+    if (opts.shouldStop) {
+      stopped = opts.shouldStop();
+      if (stopped) break;
+    }
     const chunk = budgeted.slice(i, i + MAX_BATCH);
     calls += 1;
     let batch;
@@ -240,5 +311,5 @@ export async function scorePrograms(programs, profile, opts = {}) {
       results.push({ program: c.program, status: 'scored', ...record });
     }
   }
-  return { results, llmCalls: calls };
+  return { results, llmCalls: calls, stopped };
 }

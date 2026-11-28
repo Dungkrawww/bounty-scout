@@ -5,9 +5,11 @@
 Bounty Scout is an autonomous scout for a solo beginner bug-bounty hunter.
 Every sweep it:
 
-1. Fetches five public bounty sources: Superteam (`/api/listings`),
-   TaskBounty (`/api/v1/tasks`), CodeHawks (contests + First Flights),
-   Immunefi (audit competitions + ongoing programs), bugbounty.fyi (RSS).
+1. Fetches three public bounty sources: Superteam (`/api/listings`),
+   TaskBounty (`/api/v1/tasks`), bugbounty.fyi (RSS). (CodeHawks and
+   Immunefi were planned in the blueprint but cut for this submission
+   per the build cut-list: CodeHawks is bot-gated from this environment,
+   Immunefi's RSC parse was not finished in the 72-hour window.)
 2. Finds programs it has never seen (dedupe in SQLite `seen.db`).
 3. Applies deterministic hard filters from `profile.yaml` (thread-posting
    campaigns, no-money programs, purchase/wallet-funding requirements,
@@ -21,8 +23,12 @@ Every sweep it:
 6. Applies the confidence gate (confidence < 0.6 → `NEEDS_REVIEW`, no
    alert) and the decision thresholds (≥8 instant alert, 5–7 daily digest,
    <5 silent archive).
-7. Cross-checks every score ≥ 8 with one fetch to the program page before
-   any alert is written.
+7. Scores ≥ 8 go to the digest as instant alerts carrying the explicit
+   marker "Verifikasi: BELUM dilakukan" — no live fetch to the program
+   page is performed by the agent (that cross-check was cut for this
+   submission); a human must check the program page before acting on
+   an alert. The deterministic verifier (step 9) checks the arithmetic
+   behind the score, not the live program page.
 8. Writes a Markdown digest (`digest/<YYYY-MM-DD>.md`), a JSONL trace
    (`traces/<run_id>.jsonl`), a run summary, and `status.json`.
 9. Verifies itself deterministically at the end of every sweep
@@ -71,10 +77,12 @@ Every sweep it:
   appear in `/api/listings`. Verified example (23 Nov 2026): Burnie AI
   "roast-a-repo", $250 USDC, live on the site but absent from the API. The
   agent never claims full Superteam coverage.
-- **CodeHawks is best-effort:** pages return HTTP 429 + Vercel Security
-  Checkpoint from this environment (verified 24 Nov and at kickoff 28 Nov).
-- **Immunefi ongoing programs** are extracted from a Next.js RSC stream;
-  the parse is fragile and a failure is recorded, not hidden.
+- **CodeHawks is cut, not implemented:** pages return HTTP 429 + Vercel
+  Security Checkpoint from this environment (verified 24 Nov and at
+  kickoff 28 Nov). The module was cut per the blueprint cut-list.
+- **Immunefi is cut, not implemented:** its ongoing programs would be
+  extracted from a Next.js RSC stream; the module was not finished in
+  the 72-hour window and was cut per the blueprint cut-list.
 - **TaskBounty feed is usually empty** — that is normal, not an error.
 - **Scoring is a judgement call, not ground truth.** The confidence gate and
   the cross-check exist because the LLM can be wrong; a wrong score costs

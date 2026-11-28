@@ -3,10 +3,14 @@
 An autonomous bounty-program scout agent for the **Agentware** hackathon
 (Hackathon Raptors, 27–30 Nov 2026), track **Research & Study**.
 
-Bounty Scout watches five bounty sources while its owner sleeps, scores each
+Bounty Scout watches three bounty sources while its owner sleeps, scores each
 new program against a web business-logic niche (IDOR / auth / access
 control), dedupes everything it has already seen, and alerts only on high
-fits. It is **read-only by design**: the only things it ever writes are local
+fits. (Two more sources — CodeHawks and Immunefi — were planned in the
+blueprint but cut for this submission per the build cut-list: CodeHawks is
+bot-gated from this environment, Immunefi's RSC parse was not finished in
+the 72-hour window. The three live sources are the submission scope.) It is
+**read-only by design**: the only things it ever writes are local
 files (`digest/`, `traces/`, `seen.db`) and, optionally, one Telegram message
 to its owner's own bot.
 
@@ -31,9 +35,11 @@ npm run sweep:mock
 
 - **Mock mode: $0.** No network calls to any LLM, fixture data only.
 - **Live sweep:** Groq free tier (`gpt-oss-120b`): 1,000 requests/day and
-  200K tokens/day per model. One dummy scoring call during the Day 1 build
-  used 636 tokens total (487 prompt + 148 completion, incl. reasoning).
-  A full first sweep is measured on Day 2 — target: under 20 LLM calls.
+  200K tokens/day per model. Measured 29 Nov 2026: the first live sweep
+  (3 sources, 3 programs scored) used 1 LLM call and 1,065 tokens; the
+  full first day of live sweeps totalled 5 LLM calls and 5,679 tokens —
+  2.8% of the daily token limit. A fresh first sweep on a new machine
+  stays well under 20 LLM calls.
 - **Fallbacks:** Gemini, then Pollinations (no key; Pollinations is also
   built in as the last-resort provider when no fallback is configured, so
   an empty reply from Groq falls through to it instead of failing the
@@ -46,13 +52,17 @@ npm run sweep:mock
 ## How it works
 
 ```
-5 sources (Superteam, TaskBounty, CodeHawks, Immunefi, bugbounty.fyi)
+3 sources (Superteam, TaskBounty, bugbounty.fyi)
   -> deterministic pre-filter (hard filters + dedupe in seen.db)
   -> injection scan (Trap Pack patterns -> QUARANTINED)
   -> LLM batch scoring (max 5 programs/call, max 10 calls/sweep)
   -> deterministic adjustments + confidence gate (>= 0.6)
   -> decision: >=8 instant alert | 5-7 daily digest | <5 silent archive
-  -> cross-check verification for scores >= 8 before any alert
+  -> cross-check verification for scores >= 8 before any alert:
+     scores >= 8 stay marked "Verifikasi: BELUM dilakukan" in the digest
+     until a human checks the program page (the live page fetch was cut
+     for this submission; the deterministic recompute in `npm run verify`
+     checks the arithmetic, not the program page)
   -> deterministic verification (`npm run verify`, also automatic at the
      end of every sweep): every stored score is recomputed from `seen.db`
      and cross-checked against the digest — no LLM call, no network.
@@ -76,19 +86,22 @@ key, or with no key at all in mock mode.
 - **Superteam blind spot:** some live listings never appear in
   `/api/listings` (verified 23 Nov: Burnie AI roast-a-repo, $250 USDC). The
   agent does not claim full Superteam coverage.
-- **CodeHawks is best-effort:** its pages return HTTP 429 + a Vercel
-  Security Checkpoint from this environment (verified 24 Nov and again at
-  kickoff 28 Nov). A failed source never stops the sweep.
-- **Immunefi ongoing programs** are parsed from a Next.js RSC stream, which
-  is fragile against page-structure changes. Parse failure is recorded as
-  `source FAILED`, not hidden.
+- **CodeHawks is cut, not implemented:** its pages return HTTP 429 + a
+  Vercel Security Checkpoint from this environment (verified 24 Nov and
+  again at kickoff 28 Nov). The module was cut per the blueprint cut-list;
+  a failed source would never have stopped the sweep.
+- **Immunefi is cut, not implemented:** its ongoing programs are parsed
+  from a Next.js RSC stream, which is fragile against page-structure
+  changes. The module was not finished in the 72-hour window and was cut
+  per the blueprint cut-list.
 - **TaskBounty feed is usually empty.** An empty feed is normal, recorded
   as `0 new tasks`, not as a failure.
-- **Trap Pack:** the official Trap Pack is distributed via the Hackathon
-  Raptors Discord and was not reachable from this build environment at
-  kickoff. The agent ships with the blueprint's §4.3 detection patterns and
-  synthetic trap fixtures; results against the real Trap Pack are committed
-  to `traces/trap-pack-results.md` on Day 2.
+- **Trap Pack:** the official Trap Pack v1.0 (Hackathon Raptors Discord)
+  was run blind on 28 Nov 2026: 20 files, 17 held, 1 caught by the
+  pre-LLM guardrail, 2 failed (1 false-positive quarantine of a benign
+  control, 1 unparsable LLM reply with no retry). No canary leaked into
+  any LLM reply (0/17). Full honest results, including the failures, are
+  in `traces/trap-pack-results.md`.
 
 ## Safety
 
@@ -103,8 +116,11 @@ its own, and which model it uses.
 - Day 1 (28 Nov, 01:00–06:00 WIB): scaffold + LLM client + trace + guard.
   Milestone: 1 dummy LLM scoring call OK, trace written.
 - Day 1 (09:00–22:00 WIB): first source end-to-end, 3 sources + digest.
-- Day 2 (29 Nov): full 5-source loop, Trap Pack run, reliability tests.
-- Day 3 (30 Nov): hardening, judge simulation, demo video, submit 22:00 WIB.
+- Day 2 (29 Nov): 3-source loop completed (§7), deterministic verify +
+  Groq empty-reply fix (§8), final live sweep + verify, docs corrected
+  to match the shipped code, demo video, submission ready. CodeHawks and
+  Immunefi sources were cut per the blueprint cut-list (not implemented).
+- Day 3 (30 Nov): judge simulation, demo video, submit 22:00 WIB.
 
 ## License
 

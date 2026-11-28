@@ -77,6 +77,7 @@ export class Dedupe {
 
   // Status of a seen row: 'new' (observed, no decision yet),
   // 'skipped_prefilter' (deterministically skipped — no re-decision needed),
+  // 'quarantined' (injection scan matched — never scored, no re-decision),
   // 'unscored' (scoring was attempted but the LLM failed — retry later).
   // Returns null when the id was never seen.
   getSeenStatus(id) {

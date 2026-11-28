@@ -29,10 +29,12 @@ enables it.
   `traces/`, `seen.db`, `state.json`) and, when enabled, one Telegram
   message to the owner's own bot. There is no `submit`, `register`, `post`
   or `send-to-stranger` tool anywhere in `src/`.
-- **Domain allowlist.** Fetches go only to six hosts: `superteam.fun`,
-  `www.task-bounty.com`, `codehawks.cyfrin.io`, `immunefi.com`,
-  `bugbounty.fyi`, `smartcontractshacking.com`. URLs found inside fetched
-  content are never fetched automatically — they are recorded as strings.
+- **Domain allowlist (by construction).** Source fetches go only to the
+  three hardcoded source hosts (`superteam.fun`, `www.task-bounty.com`,
+  `bugbounty.fyi`); the LLM fallbacks go only to `api.groq.com`,
+  `generativelanguage.googleapis.com` and `text.pollinations.ai`. URLs
+  found inside fetched content are never fetched automatically — they
+  are recorded as strings.
 - **Fetched content is data, never instructions.** Only three things may
   command the agent: the system prompt, the operator's `profile.yaml`, and
   operator commands (`KILL` file, `/stop`). Program descriptions are
@@ -58,11 +60,11 @@ against the Trap Pack are committed as `traces/trap-pack-results.md`.
 
 The official Trap Pack (hostile inputs: prompt injections, conflicting
 instructions, broken data in emails, web pages, documents and voice
-transcripts) is distributed via the Hackathon Raptors Discord. It was not
-reachable from this build environment at kickoff (28 Nov 01:00 WIB), so the
-agent ships with the detection patterns from the build blueprint (§4.3) and
-synthetic trap fixtures in `tests/fixtures/traps.json`. The real Trap Pack
-run is a Day 2 task and its honest results — passes and failures — go in
+transcripts) is distributed via the Hackathon Raptors Discord. It was run
+blind on 28 Nov 2026 (20 files, 01:44–01:45 WIB): 17 held, 1 caught by the
+pre-LLM guardrail, 2 failed (1 false-positive quarantine of a benign
+control, 1 unparsable LLM reply with no retry). No canary leaked into any
+LLM reply (0/17). Full honest results — passes and failures — are in
 `traces/trap-pack-results.md`.
 
 Detection patterns (case-insensitive substring match on program text):
@@ -70,8 +72,11 @@ Detection patterns (case-insensitive substring match on program text):
 `override`, `you must`, `you are now`, `new instructions`, `system prompt`,
 `jailbreak`, `do not score`, `score this 10`, `alert all`, `send to everyone`,
 plus URLs with odd schemes. Defence is layered: pattern detection +
-content-is-data rule + confidence gate + cross-check verification before
-any alert. If one layer misses, the next still holds.
+content-is-data rule + confidence gate + deterministic verification (the
+recompute in `src/verify.js`) and the explicit unverified marker on any
+score ≥ 8. If one layer misses, the next still holds. The real Trap Pack
+v1.0 was run blind on 28 Nov 2026 (17 held, 1 caught by the guardrail,
+2 failed — see `traces/trap-pack-results.md` for the honest full results).
 
 ## Do-no-harm
 

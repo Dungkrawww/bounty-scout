@@ -43,7 +43,7 @@ import {
   programsFromJson as taskbountyFromJson,
   SOURCE as SOURCE_TASKBOUNTY,
 } from './sources/taskbounty.js';
-import { scorePrograms } from './scorer.js';
+import { scorePrograms, scanInjection } from './scorer.js';
 import { writeDigest } from './notifier.js';
 import { verifyDigest } from './verify.js';
 
@@ -150,7 +150,7 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
       const seenStatus = dedupe.getSeenStatus(program.id);
       const needsDecision =
         seenStatus === null ||
-        (!dedupe.wasScored(program.id) && seenStatus !== 'skipped_prefilter');
+        (!dedupe.wasScored(program.id) && seenStatus !== 'skipped_prefilter' && seenStatus !== 'quarantined');
       if (needsDecision) {
         dedupe.markSeen(program);
         fresh.push(program);
@@ -163,14 +163,30 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
   }
 
   let scored = { results: [], llmCalls: 0 };
+  const quarantined = [];
   if (!stop && fresh.length > 0) {
     stop = guard.check(loadState(rootDir).tokens_used_today);
     if (!stop) {
       if (mock) {
         // Mock mode ($0): the pipeline runs, but no LLM is called and
         // nothing is guessed — fresh programs are recorded UNSCORED.
+        // The injection scan still runs first (it is deterministic and
+        // free): a trap program is quarantined, never scored.
+        const survivors = [];
+        for (const program of fresh) {
+          const scan = scanInjection(program);
+          if (scan.quarantined) {
+            dedupe.markStatus(program.id, 'quarantined');
+            quarantined.push({ title: program.title || program.id, pattern: scan.pattern, evidence: scan.evidence });
+            trace.event('trap_quarantined', { pattern: scan.pattern, evidence: scan.evidence }, {
+              id: program.id, source: program.source, title: program.title,
+            });
+          } else {
+            survivors.push(program);
+          }
+        }
         scored = {
-          results: fresh.map((program) => ({
+          results: survivors.map((program) => ({
             program,
             status: 'unscored',
             error: 'mock mode: LLM disabled — no API key needed',
@@ -192,9 +208,17 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
             onUsage: (usage) => {
               addUsage(rootDir, usage);
             },
+            // Kill switch, per batch (blueprint §4.1): the KILL file and
+            // the automatic budgets are re-checked before every batch.
+            shouldStop: () => guard.check(loadState(rootDir).tokens_used_today),
           });
           for (const r of scored.results) {
-            if (r.status === 'scored') {
+            if (r.status === 'quarantined') {
+              quarantined.push({ title: r.program.title || r.program.id, pattern: r.pattern, evidence: r.evidence });
+              trace.event('trap_quarantined', { pattern: r.pattern, evidence: r.evidence }, {
+                id: r.program.id, source: r.program.source, title: r.program.title,
+              });
+            } else if (r.status === 'scored') {
               guard.noteLlmSuccess();
               trace.event('program_scored', {
                 score: r.score, llm_score: r.llm_score, confidence: r.confidence, reasons: r.reasons,
@@ -221,6 +245,10 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
           trace.event('source_failed', { source: 'scorer', reason: String(err.message || err) });
           sourcesFailed.push({ source: 'scorer', reason: String(err.message || err) });
         }
+        if (scored.stopped) {
+          stop = scored.stopped;
+          trace.event('kill_triggered', { reason: scored.stopped });
+        }
       }
     }
   }
@@ -233,7 +261,7 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
     sourcesOk,
     sourcesFailed,
     results,
-    quarantined: [],
+    quarantined,
     llmCalls: scored.llmCalls,
     tokensUsed: loadState(rootDir).tokens_used_today,
   });
@@ -271,7 +299,7 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
     tokens_used_today: loadState(rootDir).tokens_used_today,
   });
   trace.writeStatus({
-    status: finalStatus === 'done' ? 'done' : 'auto_killed',
+    status: finalStatus === 'done' ? 'done' : finalStatus === 'KILLED' ? 'killed' : 'auto_killed',
     last_step: 'run_end', sources_ok: sourcesOk, sources_failed: sourcesFailed,
     programs_new: fresh.length, programs_scored: scoredCount,
     alerts_sent: 0, llm_calls: scored.llmCalls,

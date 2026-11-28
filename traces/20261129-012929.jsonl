@@ -1,0 +1,8 @@
+{"ts":"2026-11-29T01:29:29+07:00","run_id":"20261129-012929","seq":1,"type":"run_start","data":{"mode":"sweep","sources":["bugbounty.fyi","superteam","taskbounty"]}}
+{"ts":"2026-11-29T01:29:31+07:00","run_id":"20261129-012929","seq":2,"type":"source_fetch","data":{"source":"bugbounty.fyi","items_fetched":100,"launched":3}}
+{"ts":"2026-11-29T01:29:33+07:00","run_id":"20261129-012929","seq":3,"type":"source_fetch","data":{"source":"superteam","items_fetched":10,"open":10}}
+{"ts":"2026-11-29T01:29:33+07:00","run_id":"20261129-012929","seq":4,"type":"source_fetch","data":{"source":"taskbounty","items_fetched":0,"feed_empty":true}}
+{"ts":"2026-11-29T01:29:33+07:00","run_id":"20261129-012929","seq":5,"type":"digest_written","data":{"file":"digest/2026-11-29.md","alerts":0}}
+{"ts":"2026-11-29T01:29:33+07:00","run_id":"20261129-012929","seq":6,"type":"verify","data":{"ok":true,"rows_checked":12,"full_recompute":1,"legacy":11,"mismatches":0,"fixed_markers":0,"alerts_checked":0,"unscored":0}}
+{"ts":"2026-11-29T01:29:33+07:00","run_id":"20261129-012929","seq":7,"type":"run_end","data":{"status":"done","duration_sec":3.7,"programs_new":0,"programs_scored":0,"alerts":0,"llm_calls":0,"tokens_used_today":5679}}
+{"ts":"2026-11-29T01:29:33+07:00","run_id":"20261129-012929","seq":8,"type":"verify","data":{"ok":true,"rows_checked":12,"full_recompute":1,"legacy":11,"mismatches":0,"fixed_markers":0,"alerts_checked":0,"unscored":0}}
