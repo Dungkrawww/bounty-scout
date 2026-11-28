@@ -34,9 +34,14 @@ npm run sweep:mock
   200K tokens/day per model. One dummy scoring call during the Day 1 build
   used 636 tokens total (487 prompt + 148 completion, incl. reasoning).
   A full first sweep is measured on Day 2 — target: under 20 LLM calls.
-- **Fallbacks:** Gemini, then Pollinations (no key). If all three LLM
-  providers fail, the sweep closes with status `LLM_UNAVAILABLE` and new
-  programs are recorded `UNSCORED` — never guessed.
+- **Fallbacks:** Gemini, then Pollinations (no key; Pollinations is also
+  built in as the last-resort provider when no fallback is configured, so
+  an empty reply from Groq falls through to it instead of failing the
+  batch). If all LLM providers fail, the sweep closes with status
+  `LLM_UNAVAILABLE` and new programs are recorded `UNSCORED` — never
+  guessed. Scoring uses `max_tokens` 1024 by default (raised from 512 on
+  29 Nov 2026, after `gpt-oss-120b` returned an empty reply on 1 of 3
+  batch calls at 512).
 
 ## How it works
 
@@ -48,6 +53,11 @@ npm run sweep:mock
   -> deterministic adjustments + confidence gate (>= 0.6)
   -> decision: >=8 instant alert | 5-7 daily digest | <5 silent archive
   -> cross-check verification for scores >= 8 before any alert
+  -> deterministic verification (`npm run verify`, also automatic at the
+     end of every sweep): every stored score is recomputed from `seen.db`
+     and cross-checked against the digest — no LLM call, no network.
+     Scores >= 8 stay marked "Verifikasi: BELUM dilakukan" in the digest
+     until a human checks the program page.
 ```
 
 Every step is written to a JSONL trace (`traces/<run_id>.jsonl`) plus a

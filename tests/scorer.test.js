@@ -143,3 +143,27 @@ test('scorePrograms: batches of 5, never re-scores, pre-filter skips, unscored o
   assert.equal(second.results.find((r) => r.program.id === 'p5').status, 'scored');
   assert.equal(second.results.find((r) => r.program.id === 'p6').status, 'unscored');
 });
+
+test('scorePrograms: a previously UNSCORED program that gets scored loses the stale status', async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bs-scorer-'));
+  const db = new Dedupe(path.join(dir, 'seen.db'));
+  t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+
+  // Simulate run 1: LLM failed, program recorded UNSCORED.
+  db.markSeen(prog({ id: 'p9' }));
+  db.markStatus('p9', 'unscored');
+  assert.equal(db.getSeenStatus('p9'), 'unscored');
+
+  const stub = {
+    chat: async () => ({
+      content: JSON.stringify([{ id: 'p9', score: 6, confidence: 0.8, reasons: ['ok'], flags: [] }]),
+      provider: 'stub', model: 'stub', usage: { total_tokens: 10 },
+    }),
+  };
+  const { results } = await scorePrograms([prog({ id: 'p9' })], profile, { dedupe: db, llm: stub });
+  assert.equal(results[0].status, 'scored');
+  // §8 regression: without this, seen.status stayed 'unscored' even though
+  // a score now exists, and verify.js reported a phantom UNSCORED.
+  assert.equal(db.getSeenStatus('p9'), 'scored');
+  assert.equal(db.countByStatus('unscored'), 0);
+});

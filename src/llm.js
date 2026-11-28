@@ -5,6 +5,14 @@
 // Pollinations. All requests carry a browser User-Agent: the default
 // urllib UA is blocked by Cloudflare on api.groq.com.
 //
+// Flakiness fix (Day 1 §8, 29 Nov 2026): gpt-oss-120b returned an empty
+// reply on 1 of 3 batch calls at max_tokens 512 (run 20261129-010424 —
+// 5 programs went UNSCORED); the same batch scored fine at 1024. So the
+// default max_tokens is now 1024, and Pollinations is built in as the last
+// provider even when no LLM_FALLBACK_2_* is configured — an empty Groq
+// reply falls through to it automatically instead of failing the batch.
+// A configured LLM_FALLBACK_2_* always wins over the built-in one.
+//
 // Configuration is environment-only (see .env.example). No key is ever
 // logged or written to a trace.
 
@@ -33,11 +41,22 @@ export function buildProviders(env = process.env) {
       model: env[`LLM_FALLBACK_${n}_MODEL`] || 'openai',
     });
   }
+  // Built-in last resort (no key needed): Pollinations' OpenAI-compatible
+  // endpoint. Only appended when no Pollinations provider is configured —
+  // a configured one is never duplicated.
+  if (!providers.some((p) => p.baseUrl.includes('pollinations'))) {
+    providers.push({
+      name: 'pollinations',
+      baseUrl: 'https://text.pollinations.ai/openai',
+      apiKey: '',
+      model: 'openai',
+    });
+  }
   return providers;
 }
 
 export function maxTokens(env = process.env) {
-  const n = parseInt(env.LLM_MAX_TOKENS || '512', 10);
+  const n = parseInt(env.LLM_MAX_TOKENS || '1024', 10);
   return Number.isFinite(n) && n >= MIN_MAX_TOKENS ? n : MIN_MAX_TOKENS;
 }
 

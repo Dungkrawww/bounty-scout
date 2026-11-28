@@ -45,6 +45,25 @@ test('saveScored / getScored round-trip; wasScored gate', (t) => {
   assert.equal(s.tokens, 123);
 });
 
+test('markSeen stores text + reward; saveScored stores llm_score; getSeen/listScored round-trip', (t) => {
+  const { dir, db } = tmpDb();
+  t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  db.markSeen({ ...prog, text: 'Web App Bounty. Scope: web application.', reward: '$500' });
+  db.saveScored(prog.id, {
+    score: 8, llm_score: 6, confidence: 0.9, reasons: ['r'], flags: [],
+    decision: 'instant_alert', provider: 'groq', model: 'm', tokens: 10,
+  });
+  const seen = db.getSeen(prog.id);
+  assert.equal(seen.text, 'Web App Bounty. Scope: web application.');
+  assert.equal(seen.reward, '$500');
+  assert.equal(db.countByStatus('new'), 1);
+  const rows = db.listScored();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].llm_score, 6);
+  assert.equal(rows[0].text, 'Web App Bounty. Scope: web application.');
+  assert.equal(rows[0].reward, '$500');
+});
+
 test('markAlerted / isAlerted', (t) => {
   const { dir, db } = tmpDb();
   t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });

@@ -25,6 +25,14 @@ Every sweep it:
    any alert is written.
 8. Writes a Markdown digest (`digest/<YYYY-MM-DD>.md`), a JSONL trace
    (`traces/<run_id>.jsonl`), a run summary, and `status.json`.
+9. Verifies itself deterministically at the end of every sweep
+   (`src/verify.js`, also runnable as `npm run verify`): every stored
+   score is recomputed from `seen.db` (LLM base score + the exact text the
+   scorer saw) and cross-checked against the digest — no LLM call, no
+   network. Scores ≥ 8 in the digest keep the explicit marker
+   "Verifikasi: BELUM dilakukan": the recompute checks the arithmetic,
+   not the program page — the live cross-check in step 7 is still
+   pending until a human does it.
 
 ## Decisions it makes on its own
 
@@ -41,10 +49,14 @@ Every sweep it:
 
 ## Model and stack
 
-- **LLM:** Groq `gpt-oss-120b` (default, `max_tokens` ≥ 200 — it is a
-  reasoning model and returns empty replies below 200). Fallback chain:
-  Gemini → Pollinations. The client (`src/llm.js`) is provider-agnostic via
-  environment variables (`LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL`).
+- **LLM:** Groq `gpt-oss-120b` (default, `max_tokens` 1024 — it is a
+  reasoning model and returns empty replies below 200; the default was
+  raised from 512 on 29 Nov 2026 after an empty reply at 512 left 5
+  programs UNSCORED). Fallback chain: Gemini → Pollinations (built in
+  as the last resort even when unconfigured, so an empty Groq reply
+  falls through automatically). The client (`src/llm.js`) is
+  provider-agnostic via environment variables (`LLM_BASE_URL`,
+  `LLM_API_KEY`, `LLM_MODEL`).
 - **Runtime:** Node.js 24, no agent framework (the loop is hand-written so
   every decision is visible in the trace). SQLite via built-in
   `node:sqlite`. No Playwright, no headless browser.

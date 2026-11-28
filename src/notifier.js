@@ -52,8 +52,11 @@ export function writeDigest(rootDir, { runId, date, sourcesOk, sourcesFailed, re
   } else {
     for (const r of alerts.slice(0, 5)) {
       lines.push(lineFor(r));
-      // verify.js (Day 1 §8) does not exist yet: never claim verification.
-      lines.push('  Verifikasi: BELUM dilakukan (verify.js — blok berikutnya).');
+      // The live cross-check against the program page (blueprint §3.1
+      // step 7) has NOT been done — the digest must say so explicitly.
+      // src/verify.js only recomputes the score from stored data; it does
+      // not fetch the program page, so it never removes this marker.
+      lines.push('  Verifikasi: BELUM dilakukan (belum ada verifikasi manual ke halaman program aslinya).');
     }
     if (alerts.length > 5) {
       lines.push(`- ... dan ${alerts.length - 5} alert lain masuk digest (batas 5 alert/sweep).`);

@@ -230,7 +230,13 @@ export async function scorePrograms(programs, profile, opts = {}) {
         model: batch.model,
         tokens: Number(batch.usage?.total_tokens) || 0,
       };
-      if (dedupe) dedupe.saveScored(c.program.id, record);
+      if (dedupe) {
+        dedupe.saveScored(c.program.id, record);
+        // The seen row now has a decision: a program scored after an
+        // earlier 'unscored' (LLM failure) must not keep that stale
+        // status, or verify.js would report it as still unscored.
+        dedupe.markStatus(c.program.id, 'scored');
+      }
       results.push({ program: c.program, status: 'scored', ...record });
     }
   }

@@ -45,6 +45,7 @@ import {
 } from './sources/taskbounty.js';
 import { scorePrograms } from './scorer.js';
 import { writeDigest } from './notifier.js';
+import { verifyDigest } from './verify.js';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -238,6 +239,28 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
   });
   trace.event('digest_written', { file: path.relative(rootDir, digestFile), alerts: alerts.length });
 
+  // Deterministic verification (Day 1 §8): recompute every stored score
+  // from seen.db + cross-check the digest just written — no LLM call, no
+  // network. A mismatch never crashes the sweep; it is recorded in the
+  // trace + summary and in the returned verification object.
+  let verification = null;
+  try {
+    verification = verifyDigest({ rootDir, digestFile, profile, dedupe });
+    trace.event('verify', {
+      ok: verification.ok,
+      rows_checked: verification.rowsChecked,
+      full_recompute: verification.full,
+      legacy: verification.legacy,
+      mismatches: verification.mismatches.length,
+      fixed_markers: verification.fixed.length,
+      alerts_checked: verification.alertsChecked,
+      unscored: verification.unscored,
+    });
+  } catch (err) {
+    verification = { ok: false, error: String(err.message || err) };
+    trace.event('verify', { ok: false, error: verification.error });
+  }
+
   const durationSec = ((Date.now() - startedAt) / 1000).toFixed(1);
   const finalStatus = stop || 'done';
   const scoredCount = results.filter((r) => r.status === 'scored').length;
@@ -269,6 +292,12 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
       `Durasi: ${durationSec} dtk.`,
     `Digest: ${path.relative(rootDir, digestFile)}`,
     `Sumber gagal: ${sourcesFailed.length ? sourcesFailed.map((s) => `${s.source} (${s.reason})`).join(', ') : 'tidak ada'}.`,
+    verification && verification.error
+      ? `Verifikasi: GAGAL dijalankan (${verification.error}).`
+      : `Verifikasi (recompute deterministik, tanpa LLM): ${verification.ok ? 'OK' : 'MISMATCH'} — ` +
+        `${verification.rowsChecked} baris dicek (recompute penuh: ${verification.full}, legacy: ${verification.legacy}), ` +
+        `${verification.mismatches.length} mismatch, marker diperbaiki: ${verification.fixed.length}, ` +
+        `alert >=8 dicek: ${verification.alertsChecked}, UNSCORED: ${verification.unscored}.`,
     `Catatan: blind spot Superteam — /api/listings tidak selalu memuat semua listing live (lihat AGENT.md); cakupan tidak diklaim penuh.`,
     `Status: ${finalStatus}.`,
     ``,
@@ -287,6 +316,7 @@ export async function runSweep({ rootDir = repoRoot, useFixture = false, mock = 
     tokensUsedToday: loadState(rootDir).tokens_used_today,
     digestFile,
     sourcesFailed,
+    verification,
     durationSec: Number(durationSec),
   };
 }
