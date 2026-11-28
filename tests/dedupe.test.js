@@ -53,3 +53,18 @@ test('markAlerted / isAlerted', (t) => {
   db.markAlerted(prog.id, 'digest');
   assert.equal(db.isAlerted(prog.id), true);
 });
+
+test('getSeenStatus / markStatus: unseen=null, new by default, skip/unscored recorded', (t) => {
+  const { dir, db } = tmpDb();
+  t.after(() => { db.close(); fs.rmSync(dir, { recursive: true, force: true }); });
+  assert.equal(db.getSeenStatus(prog.id), null);
+  db.markSeen(prog);
+  assert.equal(db.getSeenStatus(prog.id), 'new');
+  db.markStatus(prog.id, 'unscored');
+  assert.equal(db.getSeenStatus(prog.id), 'unscored');
+  db.markStatus(prog.id, 'skipped_prefilter');
+  assert.equal(db.getSeenStatus(prog.id), 'skipped_prefilter');
+  // markSeen again keeps the recorded status (only last_seen_at moves).
+  db.markSeen(prog);
+  assert.equal(db.getSeenStatus(prog.id), 'skipped_prefilter');
+});

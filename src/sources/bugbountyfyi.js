@@ -93,10 +93,9 @@ export async function fetchRssText({ fetchImpl = fetch, timeoutMs = FETCH_TIMEOU
   return res.text();
 }
 
-// Full source step: fetch -> parse -> keep only program_launched -> normalize.
-// Returns { programs, fetched, launched, malformed }.
-export async function fetchPrograms(opts = {}) {
-  const xml = await fetchRssText(opts);
+// Pure helper used by the fixture path (tests + --fixture): same
+// parse/filter/normalize as fetchPrograms, without the network call.
+export function programsFromText(xml) {
   const { items, malformed } = parseRss(xml);
   const launched = items.filter((i) => i.category === 'program_launched');
   return {
@@ -105,4 +104,11 @@ export async function fetchPrograms(opts = {}) {
     launched: launched.length,
     malformed,
   };
+}
+
+// Full source step: fetch -> parse -> keep only program_launched -> normalize.
+// Returns { programs, fetched, launched, malformed }.
+export async function fetchPrograms(opts = {}) {
+  const xml = await fetchRssText(opts);
+  return programsFromText(xml);
 }

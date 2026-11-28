@@ -53,6 +53,19 @@ export class Dedupe {
     return this.db.prepare('SELECT 1 FROM seen WHERE id = ?').get(id) !== undefined;
   }
 
+  // Status of a seen row: 'new' (observed, no decision yet),
+  // 'skipped_prefilter' (deterministically skipped — no re-decision needed),
+  // 'unscored' (scoring was attempted but the LLM failed — retry later).
+  // Returns null when the id was never seen.
+  getSeenStatus(id) {
+    const row = this.db.prepare('SELECT status FROM seen WHERE id = ?').get(id);
+    return row ? row.status : null;
+  }
+
+  markStatus(id, status) {
+    this.db.prepare('UPDATE seen SET status = ? WHERE id = ?').run(status, id);
+  }
+
   markSeen(program, now = new Date().toISOString()) {
     this.db
       .prepare(
